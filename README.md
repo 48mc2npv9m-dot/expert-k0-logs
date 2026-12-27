@@ -59,3 +59,22 @@ Signal definitions: `psa_aee2010_r3.dbc` in opendbc.
 - Fragments are short, are not in driving order, and were chosen so their shape fits many roads. Sharp curves are left out for that reason, so these pieces are gentler than the average curve.
 - Alerts about the driver were blanked.
 
+## Acknowledgements
+
+This work builds on:
+
+- elkoled's psa-sunny fork ([elkoled/openpilot](https://github.com/elkoled/openpilot)), including his PSA car state code, and his [logreader](https://github.com/elkoled/skills)
+- comma.ai's [openpilot](https://github.com/commaai/openpilot) and [opendbc](https://github.com/commaai/opendbc)
+- [sunnypilot](https://github.com/sunnypilot/sunnypilot)
+
+Thanks to Tuom for the public Berlingo test route used for comparison.
+
+Analysed with Claude Code.
+
+## License
+
+Copyright (c) 2026 48mc2npv9m-dot
+
+- Data files in the release and the READMEs: [CC BY 4.0](LICENSE)
+- `read_logs.py`: [MIT](LICENSE-MIT)
+
