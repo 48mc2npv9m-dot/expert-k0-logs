@@ -67,7 +67,7 @@ Bus 1 (HS2/ADAS) most likely runs over the A10/A11 pair: with the stock cable, w
 
 ## Related models (untested)
 
-The Peugeot Expert K0 shares its platform (EMP2 / K0) with the Citroën Jumpy and SpaceTourer, Opel Vivaro and Zafira Life, Toyota ProAce and ProAce Verso, Fiat Scudo and Ulysse (2022+), and camper conversions on these bases (for example Pössl Campster and Crosscamp). This fork has only been tested on my Peugeot Expert K0 facelift (2024, automatic). The fork only knows the ABS part number of my van. A model with another number is not recognised automatically. A model with the same number is treated as my Expert, even though its steering (EPS) may behave differently. Treat this fork as a starting point, not as support for these models.
+The Peugeot Expert K0 shares its platform (EMP2 / K0) with the Citroën Jumpy and SpaceTourer, Opel Vivaro and Zafira Life, Toyota ProAce and ProAce Verso, Fiat Scudo and Ulysse (2022+), and camper conversions on these bases (for example Pössl Campster and Crosscamp). This fork has only been tested on my Peugeot Expert K0 facelift (2024, automatic). Of all these vans, the fork only knows the ABS part number of mine. A van with an unknown number is not recognised automatically. A van with the same number is treated as my Expert, even though its steering (EPS) may behave differently. Treat this fork as a starting point, not as support for these models.
 
 ## Feedback
 
