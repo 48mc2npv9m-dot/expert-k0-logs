@@ -19,7 +19,7 @@ def signed(value, bits):
 
 
 def decode(address, d):
-  """The most useful signals. The full definitions are in opendbc, psa_aee2010_r3.dbc."""
+  """The most useful signals. The full definitions are in the fork, psa_aee2010_r3.dbc."""
   if address == 0x3F2:  # steering command to the EPS
     return {"set_angle": signed(d[6] << 6 | d[7] >> 2, 14) / 10, "torque_factor": d[5] >> 1}
   if address == 0x305:  # steering wheel angle, 0x7FFF = not known yet
@@ -42,7 +42,10 @@ def decode(address, d):
 def load(path, fragment):
   """Returns (can, messages). can: list of (t, kind, bus, address, bytes), messages: list of dicts."""
   with zipfile.ZipFile(path) as z:
-    base = next(n[:-len(".can.csv")] for n in z.namelist() if n.endswith("_" + fragment + ".can.csv"))
+    names = [n[:-len(".can.csv")] for n in z.namelist() if n.endswith(".can.csv")]
+    base = next((n for n in names if n.endswith("_" + fragment)), None)
+    if base is None:
+      sys.exit(f"No fragment '{fragment}' in this file. Available: " + ", ".join(n.rsplit("/", 1)[-1].split("_", 1)[1] for n in names))
     rows = csv.DictReader(io.StringIO(z.read(base + ".can.csv").decode()))
     can = [(float(r["t"]), r["kind"], int(r["bus"]), int(r["address"], 16), bytes.fromhex(r["data"])) for r in rows]
     messages = [json.loads(line) for line in z.read(base + ".messages.jsonl").decode().splitlines()]

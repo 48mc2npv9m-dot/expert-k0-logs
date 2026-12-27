@@ -18,7 +18,7 @@ Matching software: [expert-k0-v1.0](https://github.com/48mc2npv9m-dot/openpilot/
 - The fork is not safety-certified. Use at your own risk.
 - Sharp curves are left out on purpose, for privacy. The data looks gentler than real driving, so do not use it to judge how the port handles sharp curves.
 
-The data files are attached to the release, one zip per version. In total there are 19 fragments.
+The data files are attached to [release v1](https://github.com/48mc2npv9m-dot/expert-k0-logs/releases/tag/v1), one zip per version. In total there are 19 fragments.
 
 ## Reading the data
 
@@ -45,11 +45,13 @@ Buses: 0 main (EPS), 1 ADAS, 2 camera.
 | 0x452 | cruise state |
 | 0x495 | EPS state: 0 unauthorized, 1 authorized, 2 available, 3 active, 4 defect |
 
-Signal definitions: `psa_aee2010_r3.dbc` in opendbc.
+Signal definitions: [`psa_aee2010_r3.dbc`](https://github.com/48mc2npv9m-dot/openpilot/blob/expert-k0-v1.0/opendbc_repo/opendbc/dbc/psa_aee2010_r3.dbc) in the fork. In comma's own opendbc, only the names of the checksum and counter in 0x32D differ.
 
 ## Hardware
 
-Bus 1 (HS2/ADAS) most likely runs over the A10/A11 pair: with the stock cable, which has no continuity on A10/A11, bus 1 stayed empty, while cables with that pair worked. The stock comma cable that came with my comma four has no wires on A10/A11 (measured: no continuity to any contact at the other end; a full USB 3.1 cable connects A10→B3 and A11→B2). Use the Konik long cable or a full-featured USB 3.1 Gen 2 cable. Advice: use a cable with straight plugs at both ends, full-featured USB-C (all wires, USB 3.1 Gen 2). Angled plugs don't fit the PSA harness box or the comma four (they do fit the comma 3X). I used the Konik long cable, which has an angled plug at the harness end: I trimmed its plug housing to fit and fixed it with hot glue and a tie-wrap for strain relief. A straight cable avoids that.
+- Bus 1 (HS2/ADAS) most likely runs over the A10/A11 pair of the USB-C connector. The stock comma cable that came with my comma four has no continuity from A10/A11 to any contact at the other end, and bus 1 stayed empty with it. With my full USB 3.1 monitor cable (measured: A10→B3, A11→B2) all three buses worked. I did not measure the Konik long cable, but bus 1 works with it.
+- Advice: use a full-featured USB-C cable (all wires, USB 3.1 Gen 2) with straight plugs at both ends. Angled plugs don't fit the PSA harness box or the comma four (they do fit the comma 3X).
+- My own setup is the Konik long cable. It has an angled plug at the harness end: I trimmed its plug housing to fit and fixed it with hot glue and a tie-wrap for strain relief. A straight cable avoids that.
 
 ## Good to know
 
@@ -65,29 +67,29 @@ Bus 1 (HS2/ADAS) most likely runs over the A10/A11 pair: with the stock cable, w
 - Fragments are short, are not in driving order, and were chosen so their shape fits many roads. Sharp curves are left out for that reason, so these pieces are gentler than the average curve.
 - Alerts about the driver were blanked.
 
-## Related models (untested)
+## Supported and related models
 
-This fork only supports the facelift (2024 onwards) of the Peugeot Expert K0, tested on my 2024 facelift (automatic). Pre-facelift vans (2016–2023) are not supported: they were not tested, and their electronics (BSI, camera, EPS) may differ.
+The fork is made for the facelift (2024 onwards) of the Peugeot Expert K0 and tested on one van: my 2024 facelift (automatic). Other facelift Experts may not be recognised. Pre-facelift vans (2016–2023) are not supported: they were not tested, and their electronics (BSI, camera, EPS) may differ.
 
-These vans share its platform (EMP2 / K0). Their facelift versions (2024 onwards) are untested: Peugeot Traveller, Citroën Jumpy and SpaceTourer, Opel Vivaro and Zafira Life, Toyota ProAce and ProAce Verso, Fiat Scudo and Ulysse, and camper conversions on these vans (for example Pössl Campster and Crosscamp).
+These vans share the Expert's platform (EMP2 / K0). Their facelift versions (2024 onwards) are untested: Peugeot Traveller, Citroën Jumpy and SpaceTourer, Opel Vivaro and Zafira Life, Toyota ProAce and ProAce Verso, Fiat Scudo and Ulysse, and camper conversions on these vans (for example Pössl Campster and Crosscamp).
 
 Older generations with the same names use a different platform and are not covered (for example Opel Vivaro before 2019 and Citroën Jumpy before 2016).
 
-Of all these vans, the fork only knows the ABS part number of mine. A van with an unknown number is not recognised automatically. A van with the same number is treated as my Expert, whatever its model or year, even though its steering (EPS) may behave differently. Treat this fork as a starting point, not as support for these models.
+Of all these vans, the fork only knows the ABS part number of mine. A van with an unknown number is not recognised automatically. A van with the same number is treated as my Expert, whatever its model or year, even though its steering (EPS) may behave differently. Treat the fork as a starting point, not as support for the related models.
 
-## Feedback
+## Questions
 
-Questions: the PSA community on the comma.ai Discord may be able to help (https://discord.comma.ai, channel #peugeot-citroen-opel).
+The PSA community on the comma.ai Discord may be able to help (https://discord.comma.ai, channel #peugeot-citroen-opel).
 
 ## Acknowledgements
 
-This work builds on:
+This work builds on and was helped by:
 
-- elkoled's psa-sunny fork ([elkoled/openpilot](https://github.com/elkoled/openpilot)), and his PSA logreader and car state code
-- comma.ai's [openpilot](https://github.com/commaai/openpilot) and [opendbc](https://github.com/commaai/opendbc)
+- elkoled: PSA port, psa-sunny fork ([elkoled/openpilot](https://github.com/elkoled/openpilot)), PSA logreader and car state code
+- comma.ai: [openpilot](https://github.com/commaai/openpilot) and [opendbc](https://github.com/commaai/opendbc)
 - [sunnypilot](https://github.com/sunnypilot/sunnypilot)
-
-Thanks to Tuom for the public Berlingo test route used for comparison.
+- Tuom: public Berlingo route used for comparison
+- Konik: PSA harness and cable
 
 Analysed with Claude Code.
 
