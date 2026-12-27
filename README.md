@@ -67,7 +67,13 @@ Bus 1 (HS2/ADAS) most likely runs over the A10/A11 pair: with the stock cable, w
 
 ## Related models (untested)
 
-The Peugeot Expert K0 shares its platform (EMP2 / K0) with the Peugeot Traveller (2016+), Citroën Jumpy and SpaceTourer (2016+), Opel Vivaro and Zafira Life (2019+), Toyota ProAce and ProAce Verso (2016+), Fiat Scudo and Ulysse (2022+), and camper conversions on these bases (for example Pössl Campster and Crosscamp). Older generations with the same names use a different platform and are not covered (for example Opel Vivaro before 2019 and Citroën Jumpy before 2016). This fork has only been tested on my Peugeot Expert K0 facelift (2024, automatic). Of all these vans, the fork only knows the ABS part number of mine. A van with an unknown number is not recognised automatically. A van with the same number is treated as my Expert, even though its steering (EPS) may behave differently. Treat this fork as a starting point, not as support for these models.
+This fork only supports the facelift (2024 onwards) of the Peugeot Expert K0, tested on my 2024 facelift (automatic). Pre-facelift vans (2016–2023) are not supported: they were not tested, and their electronics (BSI, camera, EPS) may differ.
+
+These vans share its platform (EMP2 / K0). Their facelift versions (2024 onwards) are untested: Peugeot Traveller, Citroën Jumpy and SpaceTourer, Opel Vivaro and Zafira Life, Toyota ProAce and ProAce Verso, Fiat Scudo and Ulysse, and camper conversions on these vans (for example Pössl Campster and Crosscamp).
+
+Older generations with the same names use a different platform and are not covered (for example Opel Vivaro before 2019 and Citroën Jumpy before 2016).
+
+Of all these vans, the fork only knows the ABS part number of mine. A van with an unknown number is not recognised automatically. A van with the same number is treated as my Expert, whatever its model or year, even though its steering (EPS) may behave differently. Treat this fork as a starting point, not as support for these models.
 
 ## Feedback
 
