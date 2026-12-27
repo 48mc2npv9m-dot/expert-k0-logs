@@ -49,7 +49,7 @@ Signal definitions: `psa_aee2010_r3.dbc` in opendbc.
 
 ## Hardware
 
-The PSA harness puts CAN1 (bus 1, HS2/ADAS) on pins A10/A11 of its USB-C connector. The stock comma cable that came with my comma four has no wires on A10/A11 (measured: no continuity to any contact at the other end; a full USB 3.1 cable connects A10→B3 and A11→B2). So bus 1 stays empty while bus 0 and 2 work. Use the Konik long cable or a full-featured USB 3.1 Gen 2 cable. You need a straight-plug, full-featured USB-C cable (all wires, USB 3.1 Gen 2). An angled plug doesn't fit the PSA harness box or the comma four; angled plugs do fit the comma 3X. The Konik long cable has an angled plug: I trimmed its plug housing to fit the PSA harness box and plugged the other end straight into the comma four, fixed at the harness with hot glue and a tie-wrap for strain relief.
+Bus 1 (HS2/ADAS) most likely runs over the A10/A11 pair: with the stock cable, which has no continuity on A10/A11, bus 1 stayed empty, while cables with that pair worked. The stock comma cable that came with my comma four has no wires on A10/A11 (measured: no continuity to any contact at the other end; a full USB 3.1 cable connects A10→B3 and A11→B2). So bus 1 stays empty while bus 0 and 2 work. Use the Konik long cable or a full-featured USB 3.1 Gen 2 cable. Advice: use a cable with straight plugs at both ends, full-featured USB-C (all wires, USB 3.1 Gen 2). Angled plugs don't fit the PSA harness box or the comma four (they do fit the comma 3X). I used the Konik long cable, which has an angled plug at the harness end: I trimmed its plug housing to fit and fixed it with hot glue and a tie-wrap for strain relief. A straight cable avoids that.
 
 ## Good to know
 
