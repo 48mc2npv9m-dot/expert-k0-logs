@@ -65,6 +65,10 @@ Bus 1 (HS2/ADAS) most likely runs over the A10/A11 pair: with the stock cable, w
 - Fragments are short, are not in driving order, and were chosen so their shape fits many roads. Sharp curves are left out for that reason, so these pieces are gentler than the average curve.
 - Alerts about the driver were blanked.
 
+## Feedback
+
+Questions: the PSA community on the comma.ai Discord may be able to help (https://discord.comma.ai, channel #peugeot-citroen-opel).
+
 ## Acknowledgements
 
 This work builds on:
