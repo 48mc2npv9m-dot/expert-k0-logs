@@ -88,10 +88,10 @@ This work builds on and was helped by:
 - elkoled: PSA port, psa-sunny fork ([elkoled/openpilot](https://github.com/elkoled/openpilot)), PSA logreader and car state code
 - comma.ai: [openpilot](https://github.com/commaai/openpilot) and [opendbc](https://github.com/commaai/opendbc)
 - [sunnypilot](https://github.com/sunnypilot/sunnypilot)
-- Tuom: public Berlingo route used for comparison
+- Tuom: public Berlingo route used for comparison ([sunnypilot/opendbc PR 616](https://github.com/sunnypilot/opendbc/pull/616))
 - Konik: PSA harness and cable
 
-Analysed with Claude Code.
+Code written and analysed with Claude Code, tested by me in the van.
 
 ## License
 
