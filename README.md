@@ -47,6 +47,10 @@ Buses: 0 main (EPS), 1 ADAS, 2 camera.
 
 Signal definitions: `psa_aee2010_r3.dbc` in opendbc.
 
+## Hardware
+
+The PSA harness puts CAN1 (bus 1, HS2/ADAS) on pins A10/A11 of its USB-C connector. The stock comma cable that came with my comma four has no wires on A10/A11 (measured: no continuity; a full USB 3.1 cable connects A10→B2 and A11→B3). So bus 1 stays empty while bus 0 and 2 work. Use the Konik long cable or a full-featured USB 3.1 Gen 2 cable.
+
 ## Good to know
 
 - This EPS only accepts steering above about 55 km/h. See `low_speed_dropout`.
