@@ -63,7 +63,7 @@ Signal definitions: `psa_aee2010_r3.dbc` in opendbc.
 
 This work builds on:
 
-- elkoled's psa-sunny fork ([elkoled/openpilot](https://github.com/elkoled/openpilot)), including his PSA car state code, and his [logreader](https://github.com/elkoled/skills)
+- elkoled's psa-sunny fork ([elkoled/openpilot](https://github.com/elkoled/openpilot)), and his PSA logreader and car state code
 - comma.ai's [openpilot](https://github.com/commaai/openpilot) and [opendbc](https://github.com/commaai/opendbc)
 - [sunnypilot](https://github.com/sunnypilot/sunnypilot)
 
