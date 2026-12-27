@@ -10,6 +10,8 @@ Short, cleaned pieces of drives with an openpilot port for the Peugeot Expert K0
 | [f024c32](f024c32/README.md) | Higher hand force |
 | [a3c0e69](a3c0e69/README.md) | More steering in curves |
 
+Matching software: [expert-k0-v1.0](https://github.com/48mc2npv9m-dot/openpilot/releases/tag/expert-k0-v1.0)
+
 **Please note**
 
 - This is research data from a community fork. It is not supported by comma or sunnypilot.
