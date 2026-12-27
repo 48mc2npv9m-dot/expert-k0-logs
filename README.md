@@ -1,0 +1,61 @@
+# Peugeot Expert K0: steering log fragments
+
+Short, cleaned pieces of drives with an openpilot port for the Peugeot Expert K0 facelift (automatic, factory ACC). Five versions of the port, so the effect of the steering limits can be compared.
+
+| Version | What it is |
+|---|---|
+| [ad2bae5](ad2bae5/README.md) | Baseline: openpilot only watches |
+| [1ef1241](1ef1241/README.md) | First steering limits |
+| [6b0984a](6b0984a/README.md) | Holds at the limit |
+| [f024c32](f024c32/README.md) | Higher hand force |
+| [a3c0e69](a3c0e69/README.md) | More steering in curves |
+
+**Please note**
+
+- This is research data from a community fork. It is not supported by comma or sunnypilot.
+- The fork is not safety-certified. Use at your own risk.
+- Sharp curves are left out on purpose, for privacy. The data looks gentler than real driving, so do not use it to judge how the port handles sharp curves.
+
+The data files are attached to the release, one zip per version. In total there are 19 fragments.
+
+## Reading the data
+
+```
+python read_logs.py expert-k0_a3c0e69.zip
+python read_logs.py expert-k0_a3c0e69.zip curve1
+```
+
+Every fragment is 8 seconds and has two files:
+
+- `*.can.csv`: raw CAN frames. Columns `t` (seconds from the start of the fragment), `kind` (`rx` received, `tx` sent by openpilot, `blocked` refused by the panda), `bus`, `address`, `data` (hex).
+- `*.messages.jsonl`: one openpilot message per line: `carState`, `carControl`, `controlsState`, `selfdriveState`, `selfdriveStateSP`, `liveParameters`, `lateralDelay`, `lateralPlan`.
+
+Buses: 0 main (EPS), 1 ADAS, 2 camera.
+
+| Address | Content |
+|---|---|
+| 0x2F5 | hand force on the wheel |
+| 0x305 | wheel angle |
+| 0x30D | wheel speeds |
+| 0x32D | yaw rate, brake |
+| 0x38D | speed |
+| 0x3F2 | steering command |
+| 0x452 | cruise state |
+| 0x495 | EPS state: 0 unauthorized, 1 authorized, 2 available, 3 active, 4 defect |
+
+Signal definitions: `psa_aee2010_r3.dbc` in opendbc.
+
+## Good to know
+
+- This EPS only accepts steering above about 55 km/h. See `low_speed_dropout`.
+- Wheel angle and yaw rate: positive is left. All curvature values and the Y values in `lateralPlan` (metres): positive is right.
+- `lateralPlan` is a small part of `modelV2`, `liveParameters` is called `vehicleParameters` in newer openpilot versions.
+- The limits are calculated with another vehicle model. The real sideways acceleration is about two thirds of the number.
+
+## What was removed or changed
+
+- Only the addresses and messages above are included. There is no location, video, identity, date or time of day.
+- The distance counter in 0x38D starts at 0 in every fragment. Its checksum was corrected to match.
+- Fragments are short, are not in driving order, and were chosen so their shape fits many roads. Sharp curves are left out for that reason, so these pieces are gentler than the average curve.
+- Alerts about the driver were blanked.
+
