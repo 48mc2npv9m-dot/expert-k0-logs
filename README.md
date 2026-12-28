@@ -55,7 +55,7 @@ Signal definitions: [`psa_aee2010_r3.dbc`](https://github.com/48mc2npv9m-dot/ope
 
 ## Good to know
 
-- The Expert's power steering (EPS) refuses steering commands below about 55 km/h and reports "unauthorised" there, also with only the stock LKA and when openpilot sends nothing. See `low_speed_dropout`. A Peugeot 3008 (2019) owner reports the same ~54 km/h limit (sunnypilot community forum: [PSA port status](https://community.sunnypilot.ai/t/psa-port-status/1784)), while Tuom's [Berlingo](https://github.com/sunnypilot/opendbc/pull/616) (K9, without ACC) steers almost to walking pace. So the limit differs per model or EPS; the exact cause is unknown.
+- The Expert's power steering (EPS) refuses steering commands below about 55 km/h and reports "unauthorised" there, also with only the stock LKA and when openpilot sends nothing. See `low_speed_dropout`. A Peugeot 3008 (2019) owner reports the same ~54 km/h limit (sunnypilot community forum: [Peugeot 3008 II P84 pre-facelift](https://community.sunnypilot.ai/t/peugeot-3008-ii-p84-pre-facelift-2017-2020-comma-4/6003)), while Tuom's [Berlingo](https://github.com/sunnypilot/opendbc/pull/616) (K9, without ACC) steers almost to walking pace. So the limit differs per model or EPS; the exact cause is unknown.
 - Wheel angle and yaw rate: positive is left. All curvature values and the Y values in `lateralPlan` (metres): positive is right.
 - `lateralPlan` is a small part of `modelV2`, `liveParameters` is called `vehicleParameters` in newer openpilot versions.
 - The limits are calculated with another vehicle model. The real sideways acceleration is about two thirds of the number.
