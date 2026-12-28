@@ -55,7 +55,7 @@ Signal definitions: [`psa_aee2010_r3.dbc`](https://github.com/48mc2npv9m-dot/ope
 
 ## Good to know
 
-- This EPS only accepts steering above about 55 km/h. See `low_speed_dropout`.
+- This EPS only accepts steering above about 55 km/h. See `low_speed_dropout`. The EPS reports "unauthorised" below about 55 km/h, also with only the stock LKA and when openpilot sends nothing. A Peugeot 3008 (2019) owner reports the same ~54 km/h limit (sunnypilot community forum, topic "PSA port status"), while Tuom's Berlingo (K9, without ACC) steers almost to walking pace. So the limit differs per model or EPS; the exact cause is unknown.
 - Wheel angle and yaw rate: positive is left. All curvature values and the Y values in `lateralPlan` (metres): positive is right.
 - `lateralPlan` is a small part of `modelV2`, `liveParameters` is called `vehicleParameters` in newer openpilot versions.
 - The limits are calculated with another vehicle model. The real sideways acceleration is about two thirds of the number.
@@ -69,13 +69,13 @@ Signal definitions: [`psa_aee2010_r3.dbc`](https://github.com/48mc2npv9m-dot/ope
 
 ## Supported and related models
 
-The fork is made for the facelift (2024 onwards) of the Peugeot Expert K0 and tested on one van: my 2024 facelift (automatic). Other facelift Experts may not be recognised. Pre-facelift vans (2016–2023) are not supported: they were not tested, and their electronics (BSI, camera, EPS) may differ.
+The fork is made for the facelift (2024 onwards) of the Peugeot Expert K0 and tested on one van: my 2024 facelift (automatic). Other facelift Experts will not be recognised automatically (see below). Pre-facelift vans (2016–2023) are not supported: they were not tested, and their electronics (BSI, camera, EPS) may differ.
 
 These vans share the Expert's platform (EMP2 / K0). Their facelift versions (2024 onwards) are untested: Peugeot Traveller, Citroën Jumpy and SpaceTourer, Opel Vivaro and Zafira Life, Toyota ProAce and ProAce Verso, Fiat Scudo and Ulysse, and camper conversions on these vans (for example Pössl Campster and Crosscamp).
 
 Older generations with the same names use a different platform and are not covered (for example Opel Vivaro before 2019 and Citroën Jumpy before 2016).
 
-Of all these vans, the fork only knows the ABS part number of mine. A van with an unknown number is not recognised automatically. A van with the same number is treated as my Expert, whatever its model or year, even though its steering (EPS) may behave differently. Treat the fork as a starting point, not as support for the related models.
+The fork recognises a van by the serial number of my ABS unit; other Experts will not be recognised automatically, and neither will the related models. Their steering (EPS) may also behave differently. Treat the fork as a starting point, not as support for the related models.
 
 ## Questions
 
